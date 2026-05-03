@@ -1,246 +1,258 @@
-# Booklio - Local Service Booking Platform
+# Local Mechanics Service - Booklio
 
-A full-stack web application that connects service providers with customers in their local area. Users can browse services, book appointments, manage profiles, and leave reviews.
+A full-stack web application for booking and managing local mechanic services. This platform connects customers with service providers, enabling seamless booking, service management, and provider reviews.
 
-## 📋 Table of Contents
+## Overview
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Installation](#installation)
-- [Environment Variables](#environment-variables)
-- [Running the Application](#running-the-application)
-- [API Documentation](#api-documentation)
-- [Folder Structure Details](#folder-structure-details)
+Booklio is a comprehensive service booking platform designed to help customers find and book local mechanics, while providing service providers with tools to manage their offerings, schedules, and customer reviews.
 
-## ✨ Features
-
-### For Customers
-- Browse services by categories
-- Search and filter service providers
-- Book appointments with providers
-- View provider profiles and reviews
-- Leave reviews and ratings
-- Manage booking history
-- Edit profile information
-- Receive notifications
-
-### For Service Providers
-- Create and manage service listings
-- Set availability and pricing
-- View and accept bookings
-- Track schedule with calendar
-- Manage reviews and ratings
-- Upload service images
-- Manage provider profile
-
-### For Administrators
-- Approve/reject service providers
-- Manage service categories
-- Monitor platform activities
-- View analytics and bookings
-- User and provider management
-
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Frontend
-- **React 19** - UI library
-- **TypeScript** - Type safety
-- **Vite** - Build tool and dev server
+- **React** 19.2.0 - UI framework
+- **TypeScript** - Type-safe development
+- **Vite** - Fast build tool
+- **Tailwind CSS** - Utility-first CSS
 - **Redux Toolkit** - State management
-- **Tailwind CSS** - Styling
-- **Radix UI** - Accessible component library
-- **FullCalendar** - Calendar and scheduling
-- **React Router** - Navigation
-- **Axios** - HTTP client
+- **React Hook Form** - Form management
+- **React Router** - Client-side routing
+- **FullCalendar** - Calendar scheduling
+- **Radix UI** - Accessible UI components
+- **Date-fns** - Date utilities
 
 ### Backend
 - **Node.js** - Runtime environment
 - **Express** - Web framework
-- **TypeScript** - Type safety
+- **TypeScript** - Type-safe development
 - **MongoDB** - NoSQL database
-- **Mongoose** - ODM for MongoDB
+- **Mongoose** - MongoDB ODM
 - **JWT** - Authentication
-- **bcrypt** - Password hashing
-- **Cloudinary** - Image hosting
-- **Multer** - File upload handling
+- **Bcrypt** - Password encryption
+- **Cloudinary** - Image upload service
+- **Multer** - File handling
 - **Zod** - Schema validation
-- **OTP Generator** - Two-factor authentication
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-Local-service-app/
-├── client/                 # Frontend (React + Vite)
+├── client/                    # Frontend application
 │   ├── src/
-│   │   ├── components/    # Reusable React components
-│   │   │   ├── admin/     # Admin dashboard components
-│   │   │   ├── customer/  # Customer-specific components
-│   │   │   ├── provider/  # Provider-specific components
-│   │   │   └── ui/        # UI component library
-│   │   ├── pages/         # Page components
-│   │   ├── hooks/         # Custom React hooks
-│   │   ├── lib/           # Utilities and auth logic
-│   │   ├── slice/         # Redux slices
-│   │   ├── types/         # TypeScript type definitions
-│   │   ├── utilis/        # Helper utilities
-│   │   ├── App.tsx        # Main app component
-│   │   └── main.tsx       # Entry point
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.ts
-│   ├── tsconfig.json
-│   ├── tailwind.config.js
-│   └── eslint.config.js
+│   │   ├── components/       # React components
+│   │   │   ├── admin/        # Admin panel components
+│   │   │   ├── customer/     # Customer-facing components
+│   │   │   ├── provider/     # Provider-facing components
+│   │   │   └── ui/           # Reusable UI components
+│   │   ├── pages/            # Page components
+│   │   ├── hooks/            # Custom React hooks
+│   │   ├── lib/              # Utility libraries
+│   │   ├── slice/            # Redux slices
+│   │   ├── types/            # TypeScript types
+│   │   ├── validations/      # Form validations
+│   │   └── utilis/           # Helper utilities
+│   └── vite.config.ts        # Vite configuration
 │
-├── server/                 # Backend (Node.js + Express)
-│   ├── controllers/       # Route handlers for different features
-│   ├── models/            # MongoDB schemas
-│   ├── routes/            # API routes
-│   ├── middleware/        # Express middleware (auth, etc.)
-│   ├── validations/       # Input validation schemas
-│   ├── utils/             # Helper utilities
-│   ├── uploads/           # File upload directory
-│   ├── db.ts              # Database connection
-│   ├── index.ts           # Server entry point
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── nodemon.json
-│
-├── package.json           # Root package file
-└── readme.md              # This file
+└── server/                    # Backend application
+    ├── controllers/          # Route handlers
+    ├── models/              # Database models
+    ├── routes/              # API routes
+    ├── middleware/          # Express middleware
+    ├── config/              # Configuration
+    ├── utils/               # Helper utilities
+    ├── validations/         # Data validations
+    └── db.ts                # Database connection
 ```
 
-## 🚀 Getting Started
+## Installation
 
 ### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
+- MongoDB instance
+- Cloudinary account (for image uploads)
 
-- **Node.js** (v16 or higher)
-- **npm** or **yarn**
-- **MongoDB** (local or Atlas)
-- **Cloudinary account** (for image uploads)
+### Step 1: Clone & Setup Environment
 
-### Installation
+```bash
+# Client setup
+cd client
+npm install
+cp .env.example .env
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/amansaluja017/booklio-app.git
-   cd Local-service-app
-   ```
+# Server setup
+cd ../server
+npm install
+cp .env.example .env
+```
 
-2. **Install dependencies for the client**
-   ```bash
-   cd client
-   npm install
-   ```
+### Step 2: Configure Environment Variables
 
-3. **Install dependencies for the server**
-   ```bash
-   cd ../server
-   npm install
-   ```
+**Client (.env):**
+```
+VITE_API_URL=http://localhost:5000
+```
 
-## ▶️ Running the Application
+**Server (.env):**
+- MongoDB connection string
+- JWT secret key
+- Cloudinary credentials
+- CORS origin settings
+
+## Running Locally
 
 ### Development Mode
 
-**Terminal 1 - Start the Backend Server:**
-```bash
-cd server
-npm run dev
-```
-The server will start at `http://localhost:5000`
-
-**Terminal 2 - Start the Frontend Dev Server:**
+**Terminal 1 - Client:**
 ```bash
 cd client
 npm run dev
 ```
-The client will start at `http://localhost:5173`
+Server runs on `http://localhost:5173`
+
+**Terminal 2 - Server:**
+```bash
+cd server
+npm run dev
+```
+Server runs on `http://localhost:5000`
 
 ### Production Build
 
-**Build the client:**
 ```bash
+# Client
 cd client
 npm run build
-```
+npm run preview
 
-**Build the server:**
-```bash
+# Server
 cd server
 npm run build
-```
-
-**Start the production server:**
-```bash
-cd server
 npm start
 ```
 
-## 📚 API Documentation
+## Key Features
 
-The backend provides RESTful APIs organized by feature:
+### For Customers
+- Browse available services and service providers
+- Search and filter services by category
+- Book services with calendar scheduling
+- Manage bookings
+- Write reviews and ratings
+- User profile management
+- Real-time booking notifications
 
-- **Authentication** - User login/register, JWT tokens
-- **Categories** - Browse and manage service categories
-- **Services** - CRUD operations for services
-- **Bookings** - Create, view, and manage bookings
-- **Providers** - Provider profiles and approval
-- **Reviews** - Leave and view reviews
-- **Admin** - Administrative operations
-- **Search** - Search and filter services
-- **Suggestions** - Service suggestions
+### For Service Providers
+- Register and create service profiles
+- Manage service offerings and categories
+- Set availability and schedule
+- View and manage bookings
+- Respond to customer reviews
+- Dashboard with booking analytics
+- Upload service images
 
-Each route module in `/server/routes` contains the endpoint definitions.
+### For Administrators
+- Manage service categories
+- Monitor platform activity
+- Manage providers and customers
+- Content moderation
 
-## 📂 Folder Structure Details
+## API Endpoints
 
-### Client Components
+### Authentication
+- `POST /api/v1/auth/register` - User registration
+- `POST /api/v1/auth/login` - User login
+- `POST /api/v1/auth/logout` - User logout
 
-- **`admin/`** - Admin dashboard, category management, provider approval
-- **`customer/`** - Customer-specific views and components
-- **`provider/`** - Provider dashboard and management
-- **`ui/`** - Reusable UI components (buttons, forms, modals, etc.)
+### Services
+- `GET /api/v1/services` - Get all services
+- `POST /api/v1/services` - Create service
+- `GET /api/v1/services/:id` - Get service details
+- `PATCH /api/v1/services/:id` - Update service
 
-### Server Logic
+### Bookings
+- `GET /api/v1/bookings` - Get user bookings
+- `POST /api/v1/bookings` - Create booking
+- `PATCH /api/v1/bookings/:id` - Update booking status
 
-- **`controllers/`** - Business logic for each feature
-  - `admin.controller.ts` - Admin operations
-  - `booking.controller.ts` - Booking management
-  - `category.controller.ts` - Category operations
-  - `provider.controller.ts` - Provider management
-  - `review.controller.ts` - Review operations
-  - `search.controller.ts` - Search functionality
-  - And more...
+### Reviews
+- `GET /api/v1/reviews/:serviceId` - Get reviews
+- `POST /api/v1/reviews` - Create review
+- `DELETE /api/v1/reviews/:id` - Delete review
 
-- **`models/`** - MongoDB schemas for data structure
-- **`routes/`** - API endpoint definitions
-- **`middleware/`** - Authentication and authorization
-- **`utils/`** - Error handling, API responses, Cloudinary integration
+### Categories
+- `GET /api/v1/categories` - Get all categories
+- `POST /api/v1/categories` - Create category
 
-## 🔐 Authentication
+### Search
+- `GET /api/v1/search` - Search services
 
-The application uses JWT (JSON Web Tokens) for authentication:
+### Health Check
+- `GET /api/v1/health` - Server health status
 
-1. Users register/login through the authentication endpoints
-2. JWT tokens are issued on successful login
-3. Tokens are stored in httpOnly cookies
-4. Protected routes verify tokens through middleware
-5. Different role-based access control for Admin, Customer, and Provider
+## Deployment
 
-## 📝 Notes
+### Frontend (Vercel)
+1. Connect your GitHub repository to Vercel
+2. Set root directory to `client`
+3. Add environment variable: `VITE_API_URL` pointing to backend
+4. Vercel.json handles React Router routing automatically
 
-- Make sure MongoDB is running before starting the server
-- Cloudinary credentials are required for image uploads
-- The application supports multiple user roles with different access levels
-- Database models support relationships between users, bookings, reviews, and services
+### Backend (Render)
+1. Create new Web Service on Render
+2. Set root directory to `server`
+3. Build command: `npm install && npm run build`
+4. Start command: `npm start`
+5. Add all required environment variables
+6. Use `/api/v1/health` endpoint to verify deployment
 
-## 🤝 Contributing
+## Security Considerations
 
-Feel free to submit issues and enhancement requests!
+- All passwords are hashed using bcrypt
+- JWT tokens for secure authentication
+- CORS configured for allowed origins
+- Environment variables for sensitive data
+- HTTPS recommended for production
+- Secure cookie handling for cross-origin requests
 
-## 📄 License
+## Development Workflow
 
-This project is private. All rights reserved.
+### Code Style
+- ESLint configured for code quality
+- TypeScript for type safety
+- Tailwind CSS for consistent styling
+
+### Build Process
+- Frontend: TypeScript → Vite → Optimized bundles
+- Backend: TypeScript → Node.js compatible JavaScript
+
+## Troubleshooting
+
+### Common Issues
+
+**CORS Errors:**
+- Ensure `CORS_ORIGIN` in server .env matches client URL
+- Verify both client and server are running
+
+**Database Connection:**
+- Check MongoDB connection string in server .env
+- Verify MongoDB service is running
+
+**Build Failures:**
+- Clear `node_modules` and reinstall: `rm -rf node_modules && npm install`
+- Check TypeScript errors: `npm run build`
+
+## Project Status
+
+This is a production-ready application with deployment configurations included. Regular updates and maintenance are recommended for security patches and feature improvements.
+
+## Contributing
+
+When contributing to this project:
+1. Follow the existing code structure
+2. Use TypeScript for new code
+3. Maintain component modularity
+4. Add appropriate validations
+5. Test locally before deployment
+
+---
+
+**Note:** For sensitive information like API credentials, refer to the `.env.example` files included in both client and server directories.
